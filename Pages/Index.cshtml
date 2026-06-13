@@ -1,0 +1,744 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"]       = "製造業DXエンジニア | PLC・C#・AI開発";
+    ViewData["Description"] = "設備保全11年・IT開発4年以上。PLC・C#・AIを活用した製造業DXシステム開発を支援します。";
+}
+
+<!-- ========================================
+     HERO SECTION
+     ======================================== -->
+<section id="hero" class="hero-section">
+    <div class="container">
+        <div class="row align-items-center g-5 hero-row">
+
+            <!-- テキスト列 -->
+            <div class="col-lg-6 order-2 order-lg-1 hero-text">
+                <span class="badge-category d-inline-flex align-items-center gap-2 mb-4">
+                    <i class="bi bi-gear-wide-connected"></i>
+                    製造業DX PoC 開発
+                </span>
+
+                <h1 class="hero-title mb-4">
+                    PLC・C#・AIで<br>
+                    製造現場の課題を<br>
+                    解決します
+                </h1>
+
+                <div class="hero-exp mb-4">
+                    <span class="exp-chip">設備保全 11年</span>
+                    <span class="exp-x">×</span>
+                    <span class="exp-chip">システム開発 4年以上</span>
+                </div>
+
+                <p class="hero-body mb-5">
+                    現場を理解したエンジニアが<br class="d-none d-sm-block">
+                    監視システム・外観検査・業務改善ツールを構築します。
+                </p>
+
+                <div class="d-flex flex-wrap gap-3">
+                    <a href="#portfolio" class="btn btn-primary btn-lg nav-scroll"
+                       aria-label="成果物セクションへ">
+                        <i class="bi bi-folder2-open me-2"></i>成果物を見る
+                    </a>
+                    <a href="#contact" class="btn btn-outline-primary btn-lg nav-scroll"
+                       aria-label="お問い合わせセクションへ">
+                        お問い合わせ
+                    </a>
+                </div>
+            </div>
+
+            <!-- ダッシュボードモックアップ列 -->
+            <div class="col-lg-6 order-1 order-lg-2">
+                <div class="hero-mockup-wrapper">
+                    <div class="dashboard-mockup shadow-xl">
+
+                        <!-- ウィンドウクローム -->
+                        <div class="mockup-chrome">
+                            <div class="mockup-dots">
+                                <span class="mdot mdot-red"></span>
+                                <span class="mdot mdot-yellow"></span>
+                                <span class="mdot mdot-green"></span>
+                            </div>
+                            <span class="mockup-chrome-title">PLC Monitor — LIVE</span>
+                            <span class="pulse-live ms-auto">
+                                <span class="pulse-dot"></span>稼働中
+                            </span>
+                        </div>
+
+                        <!-- KPI行 -->
+                        <div class="mockup-kpi-row">
+                            <div class="mkpi">
+                                <span class="mkpi-label">設備温度</span>
+                                <span class="mkpi-value text-primary">52.3<small>°C</small></span>
+                            </div>
+                            <div class="mkpi">
+                                <span class="mkpi-label">稼働率</span>
+                                <span class="mkpi-value text-success">96.2<small>%</small></span>
+                            </div>
+                            <div class="mkpi">
+                                <span class="mkpi-label">予兆状態</span>
+                                <span class="mkpi-value mkpi-status-ok">
+                                    <i class="bi bi-circle-fill"></i> 正常
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- 温度トレンドチャート -->
+                        <div class="mockup-chart">
+                            <div class="chart-header">
+                                <span class="text-muted" style="font-size:0.72rem">温度トレンド（24h）</span>
+                                <span class="text-danger" style="font-size:0.68rem">
+                                    <i class="bi bi-dash-lg"></i> 警戒 60°C
+                                </span>
+                            </div>
+                            <svg viewBox="0 0 280 72" preserveAspectRatio="none" class="chart-svg">
+                                <defs>
+                                    <linearGradient id="chartGrad" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0%"   stop-color="#1a56db" stop-opacity="0.18"/>
+                                        <stop offset="100%" stop-color="#1a56db" stop-opacity="0"/>
+                                    </linearGradient>
+                                </defs>
+                                <!-- グリッド線 -->
+                                <line x1="0" y1="18" x2="280" y2="18" stroke="#e5e7eb" stroke-width="0.5"/>
+                                <line x1="0" y1="36" x2="280" y2="36" stroke="#e5e7eb" stroke-width="0.5"/>
+                                <line x1="0" y1="54" x2="280" y2="54" stroke="#e5e7eb" stroke-width="0.5"/>
+                                <!-- 警戒ライン (60°C) -->
+                                <line x1="0" y1="24" x2="280" y2="24"
+                                      stroke="#ef4444" stroke-width="0.9" stroke-dasharray="5,3"/>
+                                <!-- 面積 -->
+                                <polygon
+                                    points="0,60 35,54 70,57 105,42 140,46 175,34 210,38 245,22 280,24 280,72 0,72"
+                                    fill="url(#chartGrad)"/>
+                                <!-- 折れ線 -->
+                                <polyline
+                                    points="0,60 35,54 70,57 105,42 140,46 175,34 210,38 245,22 280,24"
+                                    fill="none" stroke="#1a56db" stroke-width="2.5"
+                                    stroke-linejoin="round" stroke-linecap="round"/>
+                                <!-- 現在値ドット -->
+                                <circle cx="280" cy="24" r="4" fill="#1a56db"/>
+                                <circle cx="280" cy="24" r="7" fill="#1a56db" fill-opacity="0.2"/>
+                            </svg>
+                        </div>
+
+                        <!-- AI検査結果行 -->
+                        <div class="mockup-footer">
+                            <div class="minsp minsp-ok">
+                                <i class="bi bi-check-circle-fill"></i>
+                                OK <strong>124</strong>
+                            </div>
+                            <div class="minsp minsp-ng">
+                                <i class="bi bi-x-circle-fill"></i>
+                                NG <strong>6</strong>
+                            </div>
+                            <div class="minsp minsp-warn">
+                                <i class="bi bi-exclamation-triangle-fill"></i>
+                                アラーム <strong>2</strong>
+                            </div>
+                        </div>
+
+                    </div>
+                    <!-- 背景デコレーション -->
+                    <div class="mockup-bg-circle-1" aria-hidden="true"></div>
+                    <div class="mockup-bg-circle-2" aria-hidden="true"></div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ========================================
+     STATS BAR
+     ======================================== -->
+<section class="stats-section" aria-label="実績数値">
+    <div class="container">
+        <div class="row g-3 g-md-4 justify-content-center">
+            <div class="col-6 col-md-3">
+                <div class="stat-card">
+                    <div class="stat-number">11<span class="stat-unit">年</span></div>
+                    <div class="stat-label">製造業経験</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="stat-card">
+                    <div class="stat-number">4<span class="stat-unit">年+</span></div>
+                    <div class="stat-label">システム開発</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="stat-card">
+                    <div class="stat-number">3<span class="stat-unit">件</span></div>
+                    <div class="stat-label">ポートフォリオ</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="bi bi-cpu text-primary"></i></div>
+                    <div class="stat-label">PLC・AI 実装経験</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========================================
+     ABOUT SECTION
+     ======================================== -->
+<section id="about" class="section section-alt" aria-label="プロフィール">
+    <div class="container">
+        <div class="section-header text-center mb-5">
+            <span class="section-label">About</span>
+            <h2 class="section-title mt-2">プロフィール</h2>
+            <div class="section-underline mx-auto mt-3"></div>
+        </div>
+        <div class="row align-items-start g-5">
+
+            <!-- アバター -->
+            <div class="col-lg-3 text-center">
+                <div class="about-avatar mx-auto mb-4">
+                    <div class="avatar-circle">
+                        <i class="bi bi-person-fill"></i>
+                    </div>
+                </div>
+                <h3 class="h5 fw-bold mb-1">YT Engineering</h3>
+                <p class="text-muted small mb-4">製造業DX フリーランスエンジニア</p>
+                <div class="d-flex flex-column gap-2 align-items-center">
+                    <a href="https://github.com/yamato2201" target="_blank" rel="noopener noreferrer"
+                       class="btn btn-outline-dark btn-sm w-75"
+                       aria-label="GitHub プロフィールを開く">
+                        <i class="bi bi-github me-2"></i>GitHub
+                    </a>
+                    <a href="#" class="btn btn-outline-primary btn-sm w-75"
+                       aria-label="LinkedIn プロフィールを開く">
+                        <i class="bi bi-linkedin me-2"></i>LinkedIn
+                    </a>
+                </div>
+            </div>
+
+            <!-- 経歴 -->
+            <div class="col-lg-9">
+                <div class="row g-4">
+                    <!-- 製造業経験 -->
+                    <div class="col-md-6">
+                        <div class="about-card">
+                            <div class="about-card-header">
+                                <div class="about-icon-wrap bg-orange-light">
+                                    <i class="bi bi-building text-orange"></i>
+                                </div>
+                                <div>
+                                    <h4 class="h6 fw-bold mb-0">製造業経験</h4>
+                                    <p class="text-muted small mb-0">11年</p>
+                                </div>
+                            </div>
+                            <ul class="about-list mt-3">
+                                <li><i class="bi bi-check2 text-primary me-2"></i>設備保全・点検管理</li>
+                                <li><i class="bi bi-check2 text-primary me-2"></i>PLC プログラミング</li>
+                                <li><i class="bi bi-check2 text-primary me-2"></i>センサー・計測機器</li>
+                                <li><i class="bi bi-check2 text-primary me-2"></i>油圧・空圧システム</li>
+                                <li><i class="bi bi-check2 text-primary me-2"></i>カイゼン・5S活動</li>
+                                <li><i class="bi bi-check2 text-primary me-2"></i>生産ライン改善</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <!-- ITエンジニア経験 -->
+                    <div class="col-md-6">
+                        <div class="about-card">
+                            <div class="about-card-header">
+                                <div class="about-icon-wrap bg-blue-light">
+                                    <i class="bi bi-laptop text-primary"></i>
+                                </div>
+                                <div>
+                                    <h4 class="h6 fw-bold mb-0">ITエンジニア経験</h4>
+                                    <p class="text-muted small mb-0">4年以上</p>
+                                </div>
+                            </div>
+                            <ul class="about-list mt-3">
+                                <li><i class="bi bi-check2 text-primary me-2"></i>C# / .NET 開発</li>
+                                <li><i class="bi bi-check2 text-primary me-2"></i>SQL Server / SQLite</li>
+                                <li><i class="bi bi-check2 text-primary me-2"></i>ASP.NET Core / API連携</li>
+                                <li><i class="bi bi-check2 text-primary me-2"></i>WinForms / Razor Pages</li>
+                                <li><i class="bi bi-check2 text-primary me-2"></i>Python / FastAPI</li>
+                                <li><i class="bi bi-check2 text-primary me-2"></i>業務システム開発</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ========================================
+     PROBLEMS SECTION
+     ======================================== -->
+<section id="problems" class="section section-white" aria-label="製造現場の課題">
+    <div class="container">
+        <div class="section-header text-center mb-5">
+            <span class="section-label">Problems</span>
+            <h2 class="section-title mt-2">
+                製造現場で<br class="d-sm-none">こんな課題はありませんか？
+            </h2>
+            <div class="section-underline mx-auto mt-3"></div>
+        </div>
+
+        <div class="row g-4 mb-5">
+            <div class="col-md-6">
+                <div class="problem-card fade-in">
+                    <div class="problem-icon-wrap">
+                        <i class="bi bi-exclamation-triangle-fill"></i>
+                    </div>
+                    <div class="problem-body">
+                        <h4 class="problem-title">設備停止が突然発生する</h4>
+                        <p class="problem-desc">
+                            温度異常や振動データを見えていないため、予兆を見逃して突発停止が起きる。
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="problem-card fade-in">
+                    <div class="problem-icon-wrap">
+                        <i class="bi bi-file-earmark-spreadsheet-fill"></i>
+                    </div>
+                    <div class="problem-body">
+                        <h4 class="problem-title">Excel管理が属人化している</h4>
+                        <p class="problem-desc">
+                            点検記録・品質データがバラバラで、担当者が変わると業務が回らない。
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="problem-card fade-in">
+                    <div class="problem-icon-wrap">
+                        <i class="bi bi-diagram-3-fill"></i>
+                    </div>
+                    <div class="problem-body">
+                        <h4 class="problem-title">PLCデータを活用できていない</h4>
+                        <p class="problem-desc">
+                            PLC には豊富なデータがあるが、システムと連携できず現場で眠ったまま。
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="problem-card fade-in">
+                    <div class="problem-icon-wrap">
+                        <i class="bi bi-robot"></i>
+                    </div>
+                    <div class="problem-body">
+                        <h4 class="problem-title">AIを導入したいが何から始めれば良いかわからない</h4>
+                        <p class="problem-desc">
+                            AI・DXに興味はあるが、現場への適用イメージが湧かず、最初の一歩が踏み出せない。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 解決宣言 -->
+        <div class="solution-statement text-center">
+            <p class="solution-text">私は</p>
+            <div class="solution-badges">
+                <span class="solution-chip">
+                    <i class="bi bi-building me-2"></i>現場経験 11年
+                </span>
+                <span class="solution-plus">＋</span>
+                <span class="solution-chip">
+                    <i class="bi bi-laptop me-2"></i>システム開発 4年以上
+                </span>
+            </div>
+            <p class="solution-text mt-3">の経験を活かして支援します。</p>
+        </div>
+    </div>
+</section>
+
+<!-- ========================================
+     STRENGTH SECTION
+     ======================================== -->
+<section id="strength" class="section section-alt" aria-label="強み">
+    <div class="container">
+        <div class="section-header text-center mb-5">
+            <span class="section-label">Strength</span>
+            <h2 class="section-title mt-2">選ばれる3つの理由</h2>
+            <div class="section-underline mx-auto mt-3"></div>
+        </div>
+
+        <div class="row g-4">
+            <!-- 強み 01 -->
+            <div class="col-lg-4 fade-in">
+                <div class="strength-card h-100">
+                    <div class="strength-number">01</div>
+                    <div class="strength-icon-wrap">
+                        <i class="bi bi-building"></i>
+                    </div>
+                    <h3 class="strength-title">現場を理解している</h3>
+                    <p class="strength-desc">
+                        設備保全・PLC・センサー・改善活動など
+                        <strong>製造現場で11年</strong>働いた経験を持ちます。
+                        エンジニアに「現場の言葉」で話せます。
+                    </p>
+                    <div class="strength-tags">
+                        <span class="stag stag-orange">PLC</span>
+                        <span class="stag stag-orange">センサー</span>
+                        <span class="stag stag-orange">設備保全</span>
+                        <span class="stag stag-orange">改善活動</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 強み 02 -->
+            <div class="col-lg-4 fade-in">
+                <div class="strength-card h-100">
+                    <div class="strength-number">02</div>
+                    <div class="strength-icon-wrap">
+                        <i class="bi bi-code-slash"></i>
+                    </div>
+                    <h3 class="strength-title">システムを実装できる</h3>
+                    <p class="strength-desc">
+                        C#・.NET・SQL Serverによる
+                        <strong>業務システム開発経験</strong>を持ちます。
+                        要件定義から実装・運用まで一貫して対応します。
+                    </p>
+                    <div class="strength-tags">
+                        <span class="stag stag-blue">C#</span>
+                        <span class="stag stag-blue">.NET 10</span>
+                        <span class="stag stag-blue">SQL Server</span>
+                        <span class="stag stag-blue">Web API</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 強み 03 -->
+            <div class="col-lg-4 fade-in">
+                <div class="strength-card h-100">
+                    <div class="strength-number">03</div>
+                    <div class="strength-icon-wrap">
+                        <i class="bi bi-cpu"></i>
+                    </div>
+                    <h3 class="strength-title">AIまで活用できる</h3>
+                    <p class="strength-desc">
+                        ONNX Runtime・FastAPIを活用した
+                        <strong>AI外観検査システム</strong>を構築済みです。
+                        製造現場への AI 導入をゼロから支援します。
+                    </p>
+                    <div class="strength-tags">
+                        <span class="stag stag-teal">ONNX Runtime</span>
+                        <span class="stag stag-teal">FastAPI</span>
+                        <span class="stag stag-teal">外観検査 AI</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========================================
+     PORTFOLIO SECTION
+     ======================================== -->
+<section id="portfolio" class="section section-white" aria-label="開発実績">
+    <div class="container">
+        <div class="section-header text-center mb-5">
+            <span class="section-label">Portfolio</span>
+            <h2 class="section-title mt-2">開発実績</h2>
+            <div class="section-underline mx-auto mt-3"></div>
+        </div>
+
+        <div class="row g-4">
+
+            <!-- カード 1: PLC温度監視 -->
+            <div class="col-lg-4 fade-in">
+                <div class="portfolio-card h-100">
+                    <div class="portfolio-img-wrapper">
+                        <img src="~/images/portfolio-plc.png"
+                             alt="PLC温度監視システム スクリーンショット"
+                             class="portfolio-img"
+                             loading="lazy" />
+                        <span class="portfolio-category-badge badge-orange">
+                            <i class="bi bi-building me-1"></i>製造業DX
+                        </span>
+                    </div>
+                    <div class="portfolio-body">
+                        <h3 class="portfolio-title">
+                            設備停止を未然に防ぐ<br>
+                            <span class="text-primary">PLC温度監視システム</span>
+                        </h3>
+                        <p class="portfolio-desc">
+                            WinForms製のPLCリアルタイム監視システム。
+                            Modbus TCP通信・リアルタイムチャート・
+                            予兆保全PoCを実装。3段階アラートと
+                            診断サマリを搭載。
+                        </p>
+                        <div class="portfolio-tags">
+                            <span class="ptag">Modbus TCP</span>
+                            <span class="ptag">C#</span>
+                            <span class="ptag">.NET 10</span>
+                            <span class="ptag">ScottPlot</span>
+                            <span class="ptag">WinForms</span>
+                            <span class="ptag">予兆保全</span>
+                        </div>
+                    </div>
+                    <div class="portfolio-footer">
+                        <a href="https://github.com/yamato2201/PlcMonitorApp"
+                           target="_blank" rel="noopener noreferrer"
+                           class="btn btn-outline-primary btn-sm"
+                           aria-label="PlcMonitorApp GitHub リポジトリを開く">
+                            <i class="bi bi-github me-2"></i>GitHub で見る
+                            <i class="bi bi-box-arrow-up-right ms-1 small"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- カード 2: AI外観検査 -->
+            <div class="col-lg-4 fade-in">
+                <div class="portfolio-card h-100">
+                    <div class="portfolio-img-wrapper">
+                        <img src="~/images/portfolio-ai.png"
+                             alt="AI外観検査システム スクリーンショット"
+                             class="portfolio-img"
+                             loading="lazy" />
+                        <span class="portfolio-category-badge badge-teal">
+                            <i class="bi bi-cpu me-1"></i>AI 検査
+                        </span>
+                    </div>
+                    <div class="portfolio-body">
+                        <h3 class="portfolio-title">
+                            検査業務を自動化する<br>
+                            <span class="text-primary">AI外観検査システム</span>
+                        </h3>
+                        <p class="portfolio-desc">
+                            PLCトリガ撮像からAI推論までを実装。
+                            ONNX RuntimeとFastAPIを活用した
+                            製造業向けAIシステム。
+                            リアルタイムOK/NG判定と結果管理。
+                        </p>
+                        <div class="portfolio-tags">
+                            <span class="ptag">ONNX Runtime</span>
+                            <span class="ptag">FastAPI</span>
+                            <span class="ptag">OpenCV</span>
+                            <span class="ptag">Python</span>
+                            <span class="ptag">PLC</span>
+                            <span class="ptag">AI</span>
+                        </div>
+                    </div>
+                    <div class="portfolio-footer">
+                        <a href="https://github.com/yamato2201/vision-inspection-system"
+                           target="_blank" rel="noopener noreferrer"
+                           class="btn btn-outline-primary btn-sm"
+                           aria-label="vision-inspection-system GitHub リポジトリを開く">
+                            <i class="bi bi-github me-2"></i>GitHub で見る
+                            <i class="bi bi-box-arrow-up-right ms-1 small"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- カード 3: DX Dashboard -->
+            <div class="col-lg-4 fade-in">
+                <div class="portfolio-card h-100">
+                    <div class="portfolio-img-wrapper">
+                        <img src="~/images/portfolio-dashboard.png"
+                             alt="Manufacturing DX Dashboard スクリーンショット"
+                             class="portfolio-img"
+                             loading="lazy" />
+                        <span class="portfolio-category-badge badge-blue">
+                            <i class="bi bi-bar-chart me-1"></i>Web ダッシュボード
+                        </span>
+                    </div>
+                    <div class="portfolio-body">
+                        <h3 class="portfolio-title">
+                            工場データを見える化する<br>
+                            <span class="text-primary">DXダッシュボード</span>
+                        </h3>
+                        <p class="portfolio-desc">
+                            ASP.NET Core Razor Pagesで構築した
+                            製造業向け可視化ダッシュボード。
+                            温度・検査・アラームを一元管理し
+                            Chart.jsでリアルタイム可視化。
+                        </p>
+                        <div class="portfolio-tags">
+                            <span class="ptag">ASP.NET Core</span>
+                            <span class="ptag">Razor Pages</span>
+                            <span class="ptag">EF Core</span>
+                            <span class="ptag">SQLite</span>
+                            <span class="ptag">Chart.js</span>
+                        </div>
+                    </div>
+                    <div class="portfolio-footer">
+                        <a href="https://github.com/yamato2201/ManufacturingDxDashboard"
+                           target="_blank" rel="noopener noreferrer"
+                           class="btn btn-outline-primary btn-sm"
+                           aria-label="ManufacturingDxDashboard GitHub リポジトリを開く">
+                            <i class="bi bi-github me-2"></i>GitHub で見る
+                            <i class="bi bi-box-arrow-up-right ms-1 small"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ========================================
+     SKILLS SECTION
+     ======================================== -->
+<section id="skills" class="section section-alt" aria-label="技術スタック">
+    <div class="container">
+        <div class="section-header text-center mb-5">
+            <span class="section-label">Skills</span>
+            <h2 class="section-title mt-2">技術スタック</h2>
+            <div class="section-underline mx-auto mt-3"></div>
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-md-6 col-lg-4">
+                <div class="skill-group">
+                    <div class="skill-group-header">
+                        <span class="skill-group-icon bg-orange-light text-orange">
+                            <i class="bi bi-building"></i>
+                        </span>
+                        <h4 class="skill-group-title">製造業・現場</h4>
+                    </div>
+                    <div class="skill-tags">
+                        <span class="skbadge skbadge-orange">PLC</span>
+                        <span class="skbadge skbadge-orange">設備保全</span>
+                        <span class="skbadge skbadge-orange">センサー</span>
+                        <span class="skbadge skbadge-orange">油圧</span>
+                        <span class="skbadge skbadge-orange">空圧</span>
+                        <span class="skbadge skbadge-orange">改善活動</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="skill-group">
+                    <div class="skill-group-header">
+                        <span class="skill-group-icon bg-blue-light text-primary">
+                            <i class="bi bi-braces"></i>
+                        </span>
+                        <h4 class="skill-group-title">開発言語</h4>
+                    </div>
+                    <div class="skill-tags">
+                        <span class="skbadge skbadge-blue">C#</span>
+                        <span class="skbadge skbadge-blue">Python</span>
+                        <span class="skbadge skbadge-blue">SQL</span>
+                        <span class="skbadge skbadge-blue">HTML</span>
+                        <span class="skbadge skbadge-blue">CSS</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="skill-group">
+                    <div class="skill-group-header">
+                        <span class="skill-group-icon bg-purple-light text-purple">
+                            <i class="bi bi-stack"></i>
+                        </span>
+                        <h4 class="skill-group-title">フレームワーク</h4>
+                    </div>
+                    <div class="skill-tags">
+                        <span class="skbadge skbadge-purple">.NET 10</span>
+                        <span class="skbadge skbadge-purple">ASP.NET Core</span>
+                        <span class="skbadge skbadge-purple">FastAPI</span>
+                        <span class="skbadge skbadge-purple">Bootstrap</span>
+                        <span class="skbadge skbadge-purple">WinForms</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="skill-group">
+                    <div class="skill-group-header">
+                        <span class="skill-group-icon bg-teal-light text-teal">
+                            <i class="bi bi-cpu"></i>
+                        </span>
+                        <h4 class="skill-group-title">AI / ML</h4>
+                    </div>
+                    <div class="skill-tags">
+                        <span class="skbadge skbadge-teal">ONNX Runtime</span>
+                        <span class="skbadge skbadge-teal">OpenCV</span>
+                        <span class="skbadge skbadge-teal">YOLO</span>
+                        <span class="skbadge skbadge-teal">FastAPI</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="skill-group">
+                    <div class="skill-group-header">
+                        <span class="skill-group-icon bg-gray-light text-gray">
+                            <i class="bi bi-database"></i>
+                        </span>
+                        <h4 class="skill-group-title">データベース</h4>
+                    </div>
+                    <div class="skill-tags">
+                        <span class="skbadge skbadge-gray">SQL Server</span>
+                        <span class="skbadge skbadge-gray">SQLite</span>
+                        <span class="skbadge skbadge-gray">PostgreSQL</span>
+                        <span class="skbadge skbadge-gray">EF Core</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="skill-group">
+                    <div class="skill-group-header">
+                        <span class="skill-group-icon bg-emerald-light text-emerald">
+                            <i class="bi bi-tools"></i>
+                        </span>
+                        <h4 class="skill-group-title">ツール・環境</h4>
+                    </div>
+                    <div class="skill-tags">
+                        <span class="skbadge skbadge-emerald">GitHub</span>
+                        <span class="skbadge skbadge-emerald">Visual Studio</span>
+                        <span class="skbadge skbadge-emerald">VS Code</span>
+                        <span class="skbadge skbadge-emerald">Docker</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ========================================
+     CONTACT SECTION
+     ======================================== -->
+<section id="contact" class="contact-section" aria-label="お問い合わせ">
+    <div class="container">
+        <div class="contact-inner text-center">
+            <span class="contact-label">Contact</span>
+            <h2 class="contact-title mt-3">
+                製造業DXの課題、<br>
+                一緒に解決しましょう
+            </h2>
+            <p class="contact-body mt-4">
+                フリーランスとしてシステム開発・PoC構築・現場DX支援を承ります。<br class="d-none d-md-block">
+                お気軽にご連絡ください。
+            </p>
+            <div class="contact-buttons mt-5">
+                <a href="https://github.com/yamato2201"
+                   target="_blank" rel="noopener noreferrer"
+                   class="btn btn-outline-light btn-lg"
+                   aria-label="GitHub プロフィールを開く">
+                    <i class="bi bi-github me-2"></i>GitHub
+                </a>
+                <a href="#"
+                   class="btn btn-outline-light btn-lg"
+                   aria-label="LinkedIn プロフィールを開く">
+                    <i class="bi bi-linkedin me-2"></i>LinkedIn
+                </a>
+                <a href="mailto:tamayama2201@gmail.com"
+                   class="btn btn-white btn-lg"
+                   aria-label="メールを送る">
+                    <i class="bi bi-envelope-fill me-2"></i>メールを送る
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
