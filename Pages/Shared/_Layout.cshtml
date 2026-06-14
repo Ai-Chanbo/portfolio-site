@@ -9,12 +9,17 @@
     <meta name="description" content="@ViewData["Description"]" />
     <meta name="author" content="YT Engineering" />
     <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="@($"{Context.Request.Scheme}://{Context.Request.Host}{Context.Request.Path}")" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="~/images/favicon.png" />
 
     <!-- OGP -->
     <meta property="og:title"       content="@ViewData["Title"]" />
     <meta property="og:description" content="@ViewData["Description"]" />
     <meta property="og:type"        content="website" />
     <meta property="og:locale"      content="ja_JP" />
+    <meta property="og:url"      content="@($"{Context.Request.Scheme}://{Context.Request.Host}{Context.Request.Path}")" />
     <meta name="twitter:card"       content="summary_large_image" />
     <meta name="twitter:title"      content="@ViewData["Title"]" />
     <meta name="twitter:description" content="@ViewData["Description"]" />
